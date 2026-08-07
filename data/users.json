@@ -1,0 +1,12 @@
+{
+  "valid": {
+    "email": "rmynilmini5@gmail.com",
+    "password": "Test@1234",
+    "displayName": "RMYNILMINI5's account",
+    "language": "en"
+  },
+  "invalid": {
+    "email": "nota.real.user@invalid-test.com",
+    "password": "WrongPassword!000"
+  }
+}
