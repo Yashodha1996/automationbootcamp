@@ -1,8 +1,8 @@
 {
   "valid": {
-    "email": "rmynilmini5@gmail.com",
-    "password": "Test@1234",
-    "displayName": "RMYNILMINI5's account",
+    "email": "codewaveautomation@gmail.com",
+    "password": "CodeWaveTeste@001",
+    "displayName": "CodeWaveTester's account",
     "language": "en"
   },
   "invalid": {
