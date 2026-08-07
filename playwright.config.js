@@ -22,8 +22,10 @@ const sharedUse = {
   video: 'retain-on-failure',
 };
 
-//const ignoredTests = [/auth\.setup\.js/, /cart\.spec\.js/, /NotAGoodPractice\.spec\.js/];
 const ignoredTests = [/auth\.setup\.js/, /NotAGoodPractice\.spec\.js/];
+// cart.spec.js mutates a shared real-account cart; running it on multiple
+// browser projects concurrently races against itself, so it's chromium-only.
+const nonChromiumIgnoredTests = [...ignoredTests, /cart\.spec\.js/];
 
 module.exports = defineConfig({
   testDir: './tests',

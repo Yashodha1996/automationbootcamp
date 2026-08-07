@@ -35,12 +35,10 @@ class HomePage extends BasePage {
     const isVisible = await this.cartBadge.isVisible();
 
       if (isVisible) {
-        // If visible, the count should be 0 or empty
         const badgeText = (await this.cartBadge.textContent()) || '';
         const count = parseInt(badgeText.trim()) || 0;
         expect(count).toBe(0);
       } else {
-        // Badge is hidden — which is also valid for a guest with empty cart
         expect(isVisible).toBe(false);
       }
   

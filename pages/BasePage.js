@@ -15,8 +15,6 @@ class BasePage {
 
   async waitForPageReady() {
     await this.page.waitForLoadState('load');
-    await this.page.waitForLoadState('networkidle');
-    
   }
 
   async closePopup() {

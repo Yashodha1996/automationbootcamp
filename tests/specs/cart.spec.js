@@ -8,6 +8,8 @@ const users = require('../../data/users.json');
 const { TIMEOUTS } = require('../../common/constants');
 
 test.describe('Cart Tests', () => {
+    test.describe.configure({ mode: 'serial' });
+
     let homePage;
     let loginPage;
     let cartPage;
@@ -23,10 +25,8 @@ test.describe('Cart Tests', () => {
         searchBar = new SearchBar(page);
         await homePage.open();
         await loginPage.login(users.valid.email, users.valid.password);
-        //await cartPage.clearCart();
         await homePage.open();
     });
-/*
     test('TC-07 Add to cart and badge update', async ({ page }) => {
         await searchBar.search(bottle.search_key);
         await searchBar.clickFirstProduct();
@@ -44,7 +44,7 @@ test.describe('Cart Tests', () => {
         await homePage.open();
         await cartPage.expectCartPersistsAfterReload();
     });
-*/
+
     test('TC-09 Remove item and badge update', async ({ page }) => {
         await searchBar.search(bottle.search_key);
         await searchBar.clickFirstProduct();
@@ -55,7 +55,7 @@ test.describe('Cart Tests', () => {
         await cartPage.removeFirstItem();
         await cartPage.expectBadgeDecreasedAfterRemove(countBefore);
     });
-/*
+
     test('TC-26 Cart badge increases after adding another product', async ({ page }) => {
         await searchBar.search(bottle.search_key);
         await searchBar.clickFirstProduct();
@@ -72,5 +72,4 @@ test.describe('Cart Tests', () => {
             { timeout: TIMEOUTS.default }
         ).toBeGreaterThan(countAfterFirst);
     });
-*/
 });

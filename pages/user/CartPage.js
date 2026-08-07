@@ -67,7 +67,6 @@ class CartPage {
     async expectBadgeDecreasedAfterRemove(countBefore) {
         await this.page.waitForLoadState('load');
 
-        // Poll because the badge updates asynchronously after removal
         await expect(async () => {
             const isVisible = await this.cartBadge.isVisible();
             if (isVisible) {
@@ -79,24 +78,6 @@ class CartPage {
         }).toPass({ timeout: TIMEOUTS.default });
     }
 
-    async clearCart() {
-        await this.goToCartPage();
-
-        let itemCount = await this.cartItem.count();
-        while (itemCount > 0) {
-            const deleteBtn = this.cartItem.first().locator('span.automation-btn-delete');
-            await deleteBtn.waitFor({ state: 'visible', timeout: TIMEOUTS.default });
-            await deleteBtn.click();
-
-            await this.confirmRemoveBtn.waitFor({ state: 'visible', timeout: TIMEOUTS.default });
-            await this.confirmRemoveBtn.click();
-
-            await this.page.waitForLoadState('load');
-            await this.page.waitForTimeout(500); 
-
-            itemCount = await this.cartItem.count();
-        }
-    }
 }
 
 module.exports = { CartPage };
